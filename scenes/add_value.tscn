@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ddc0ra33rwdc8"]
 
 [ext_resource type="FontFile" uid="uid://dxj12avck06ci" path="res://font/BILLO___.TTF" id="1_6ouxo"]
-[ext_resource type="Script" uid="uid://b0cu5nle7rmfe" path="res://scripts/AddValue.cs" id="2_30lpf"]
+[ext_resource type="Script" uid="uid://b0cu5nle7rmfe" path="res://scripts/element_node/AddValue.cs" id="2_30lpf"]
 
 [sub_resource type="Animation" id="Animation_6ouxo"]
 length = 0.001

@@ -25,6 +25,7 @@ public partial class Networking : Node
 	[Signal] public delegate void ProbaToSetEventHandler(float proba); //When want to get existing players
 	[Signal] public delegate void OnCardPlayEventHandler(int CardId,Godot.Collections.Array<int> CardInfo); //When want to get existing players
 	[Signal] public delegate void AddPopupValueEventHandler(long PeerId,int AddPopupValue); //When want to get existing players
+	[Signal] public delegate void AddCardDrawEventHandler(long PeerId,int CardPower,int CardId); //When want to get existing players
 
 	public string GameScene = "res://scenes/game.tscn";
 	private string PlayerScene = "res://scenes/player.tscn";
@@ -602,6 +603,15 @@ public partial class Networking : Node
 	public void CreatePopupForAllPeer(long PeerId,int Value)
 	{
 		EmitSignal(SignalName.AddPopupValue,PeerId,Value);
+	}
+	public void CreateCardDraw(long PeerId,int CardPower,int CardId)
+	{
+		Rpc(nameof(CreateCardForAllPeer),PeerId,CardPower,CardId);
+	}
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer,CallLocal = true,TransferMode =MultiplayerPeer.TransferModeEnum.Reliable)]
+	public void CreateCardForAllPeer(long PeerId,int CardPower,int CardId)
+	{
+		EmitSignal(SignalName.AddCardDraw,PeerId,CardPower,CardId);
 	}
 
 }

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jmjyxj78dtk1"]
 
-[ext_resource type="Script" uid="uid://2fykpctm8jid" path="res://scripts/Baddie.cs" id="1_18q4u"]
+[ext_resource type="Script" uid="uid://2fykpctm8jid" path="res://scripts/Player/Baddie.cs" id="1_18q4u"]
 [ext_resource type="Texture2D" uid="uid://b6ulxauclhwsi" path="res://assets/Sans titre.png" id="2_rk4le"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ggaxb"]

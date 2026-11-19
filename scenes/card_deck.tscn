@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xpusi3xq7t4o"]
 
-[ext_resource type="Script" uid="uid://tgsavcjoewag" path="res://scripts/CardDeck.cs" id="1_eu546"]
+[ext_resource type="Script" uid="uid://tgsavcjoewag" path="res://scripts/Card/CardDeck.cs" id="1_eu546"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_eu546"]
 properties/0/path = NodePath(".:scale")

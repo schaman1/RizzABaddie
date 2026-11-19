@@ -6,27 +6,53 @@ using System.Security.AccessControl;
 enum Actions {Draw=0,Quit=1,Nothing=-1}; //0 = Draw / 1 = Quit
 public enum State {HasBeenDisconnected = -1,InManche=0,FinishDisplayManche=1,WaitForStartManche,InMenu}; //Only use when end manche, wait for eveyrone one to be ready to restart
 
-public partial class CardInfo : Node
+public partial class DeckCardInfo : Node
 {
     public int Id {get;set;}
     public int Power {get;set;}
-    public string Title {get;set;}
-    public CardInfo(int Id,int Power,string Title)
+    public String Title {get;set;}
+    public bool Target {get;set;}
+    public DeckCardInfo(int Id,int Power,string Title,bool Target)
     {
         this.Id = Id;
         this.Power = Power;
         this.Title = Title;
+        this.Target = Target;
     }
 
     public bool IsBomb()
     {
-        if(Id == 0 || Title == "Bomb")
+        if(Id == 0)
         {
             return true;
         }
         return false;
     }
 
+    public DeckCardInfo Copy()
+    {
+        DeckCardInfo NewCard = new DeckCardInfo(Id,Power,Title,Target);
+        return NewCard;
+    }
+}
+public partial class HandCardInfo : Node
+{
+    public int Id {get;set;}
+    public String Title {get;set;}
+    public int NbrOfTarget {get;set;}
+    public bool RevealBomb {get;set;}
+    public HandCardInfo(int Id,string Title,int NbrOfTarget,bool RevealBomb)
+    {
+        this.Id = Id;
+        this.Title = Title;
+        this.RevealBomb = RevealBomb;
+    }
+
+    public HandCardInfo Copy()
+    {
+        HandCardInfo NewCard = new HandCardInfo(Id,Title,NbrOfTarget,RevealBomb);
+        return NewCard;
+    }
 }
 
 public partial class PlayersInfoClass : Node
@@ -147,7 +173,7 @@ public partial class PlayersInfoClass : Node
             }
             else
             {
-                CardInfo CardDraw = player.MyDeck.DrawCard();
+                DeckCardInfo CardDraw = player.MyDeck.DrawCard();
                 player.CardPower = CardDraw.Power;
                 player.CardIdDraw = CardDraw.Id;
                 if (player.CardIdDraw == 0) //Bomb
@@ -342,15 +368,4 @@ public partial class Player: Node
     {
         return CurrentState==State.HasBeenDisconnected;
     }
-/*
-    public Godot.Collections.Array<int> CompressIdCardsRemaining()
-    {
-        return MyHand.CompressIdCardsRemaining();
-    }
-
-    public void ExpandIdCardsRemaining(Godot.Collections.Array<int> RemainingCards)
-    {
-        //MyHand.IdCardsRemaining.Clear();
-        MyHand.ExpandIdCardsRemaining(RemainingCards);
-    }*/
 }

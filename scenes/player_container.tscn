@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3fheplo2jc8i"]
 
-[ext_resource type="Script" uid="uid://crdgvtyyqnx6p" path="res://scripts/PlayerContainer.cs" id="1_r7lr4"]
+[ext_resource type="Script" uid="uid://crdgvtyyqnx6p" path="res://scripts/Player/PlayerContainer.cs" id="1_r7lr4"]
 [ext_resource type="Shader" uid="uid://drvx5yx8snt2b" path="res://shader/round.gdshader" id="2_a7xq8"]
 [ext_resource type="Texture2D" uid="uid://da5qduphnj2hw" path="res://assets/LosangeGreen.png" id="2_gv8qy"]
 [ext_resource type="Texture2D" uid="uid://cyycukauekea5" path="res://assets/TextAnimPlayerFoundBaddie.png" id="2_ldo80"]

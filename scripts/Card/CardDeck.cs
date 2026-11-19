@@ -7,20 +7,11 @@ public partial class CardDeck : Control
 	[Export]AnimationPlayer anim;
 	[Export]ColorRect color;
 	[Export]Label CardPowerLabel;
-	[Signal]public delegate void OnAnimFinishEventHandler();
 
-    public override void _EnterTree()
-    {
-        SetMultiplayerAuthority(Name.ToString().ToInt());
-    }
+	int CardId = -1;
 
 	public override void _Ready()
 	{
-		if (IsMultiplayerAuthority())
-		{
-			//PivotOffset = Size/2; //Center the offset
-			anim.AnimationFinished += AnimationFinished;
-		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,22 +19,27 @@ public partial class CardDeck : Control
 	{
 	}
 
-	public void InitCard(long CardId,int CardPower)
-	{
-		CardPowerLabel.Text = CardPower.ToString();
-		anim.Play("Enter");
-	}
-
 	public void AnimationFinished(StringName AnimationName)
 	{
 		if(AnimationName == "Enter")
 		{
-			EmitSignal(SignalName.OnAnimFinish);
 			anim.Play("Exit");
 		}
 		else
 		{
-			QueueFree(); //Destroy
+			Hide();
 		}
+	}
+	public void StartAnim(int CardPower,int _CardId)
+	{
+		SetBg(CardId);
+		CardPowerLabel.Text = CardPower.ToString();
+		anim.Play("Enter"); //When finish launch exit
+	}
+
+	public void SetBg(int _CardId)
+	{
+		CardId = _CardId;
+		//To update later
 	}
 }

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2yxt2i8n1nqc"]
 
-[ext_resource type="Script" uid="uid://bpexkprm62fiu" path="res://scripts/Card.cs" id="1_d81rb"]
+[ext_resource type="Script" uid="uid://bpexkprm62fiu" path="res://scripts/Card/CardHand.cs" id="1_d81rb"]
 
 [node name="Control" type="Control" unique_id=1957760092 node_paths=PackedStringArray("TextLabel")]
 custom_minimum_size = Vector2(50, 75)

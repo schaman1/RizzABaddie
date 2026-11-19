@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bhmit0whrel2i"]
 
 [ext_resource type="Texture2D" uid="uid://b6ulxauclhwsi" path="res://assets/Sans titre.png" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://b3a6xqpvlil2f" path="res://scripts/PlayerCharacter.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://b3a6xqpvlil2f" path="res://scripts/Player/PlayerCharacter.cs" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://xpusi3xq7t4o" path="res://scenes/card_deck.tscn" id="3_tuyoq"]
-[ext_resource type="Script" uid="uid://crdgvtyyqnx6p" path="res://scripts/PlayerContainer.cs" id="5_smehm"]
+[ext_resource type="Script" uid="uid://crdgvtyyqnx6p" path="res://scripts/Player/PlayerContainer.cs" id="5_smehm"]
 [ext_resource type="Texture2D" uid="uid://cyycukauekea5" path="res://assets/TextAnimPlayerFoundBaddie.png" id="6_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://da5qduphnj2hw" path="res://assets/LosangeGreen.png" id="7_y4r1p"]
 [ext_resource type="Shader" uid="uid://drvx5yx8snt2b" path="res://shader/round.gdshader" id="8_d2wvv"]

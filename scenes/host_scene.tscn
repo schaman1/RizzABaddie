@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dk35qakk7ydjc"]
 
-[ext_resource type="Script" uid="uid://ckhum4m4r8b14" path="res://scripts/HostScene.cs" id="1_2a0kp"]
+[ext_resource type="Script" uid="uid://ckhum4m4r8b14" path="res://scripts/game_scene/HostScene.cs" id="1_2a0kp"]
 [ext_resource type="PackedScene" uid="uid://rsa37liy57gg" path="res://scenes/pseudo_label.tscn" id="2_rq4jg"]
 
 [node name="HostScene" type="Node2D" unique_id=1798897752 node_paths=PackedStringArray("LabelJoinCode", "LabelInfo", "ButtonStartGame", "PseudoContainer", "LabelPseudo")]

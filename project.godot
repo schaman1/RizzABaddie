@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Networking="*uid://07dt0e5ryuf5"
 AnimationRevealCardsPlayed="*uid://yqpsvcwpa17f"
+JsonCardInfo="*uid://brtvago6ty41s"
 
 [display]
 

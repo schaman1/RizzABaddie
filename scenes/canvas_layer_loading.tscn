@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1wsf28ps0g7v"]
 
-[ext_resource type="Script" uid="uid://w61huj4qxvtl" path="res://scripts/CanvasLayerLoading.cs" id="1_jwsqg"]
+[ext_resource type="Script" uid="uid://w61huj4qxvtl" path="res://scripts/sub_game_scene/CanvasLayerLoading.cs" id="1_jwsqg"]
 [ext_resource type="Texture2D" uid="uid://dg1g6xjv2bguc" path="res://assets/Decors/Wall.jpg" id="1_m0nt4"]
 [ext_resource type="FontFile" uid="uid://drp4uw0wwusgj" path="res://font/Fat Kat.ttf" id="2_afgc5"]
 

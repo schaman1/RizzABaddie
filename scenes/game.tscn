@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://by7rugmnx33h6"]
 
-[ext_resource type="Script" uid="uid://dyabicf6hykn3" path="res://scripts/Game.cs" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://dyabicf6hykn3" path="res://scripts/game_scene/Game.cs" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://bjt8ihp26foga" path="res://assets/Decors/Losange.png" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://ddc0ra33rwdc8" path="res://scenes/add_value.tscn" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://do368oih3yt64" path="res://scenes/week.tscn" id="3_lbhrr"]

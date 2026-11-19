@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bddxqthuqyjxe"]
 
-[ext_resource type="Script" uid="uid://cf2tp1munq0aa" path="res://scripts/Losange.cs" id="1_7o3q5"]
+[ext_resource type="Script" uid="uid://cf2tp1munq0aa" path="res://scripts/element_control/Losange.cs" id="1_7o3q5"]
 [ext_resource type="FontFile" uid="uid://drp4uw0wwusgj" path="res://font/Fat Kat.ttf" id="1_56yk8"]
 [ext_resource type="Texture2D" uid="uid://cidyn7jgcucyt" path="res://assets/LosangeBlue.png" id="2_7o3q5"]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4iriixcobne"]
 
 [ext_resource type="Texture2D" uid="uid://cyycukauekea5" path="res://assets/TextAnimPlayerFoundBaddie.png" id="1_pwiys"]
-[ext_resource type="Script" uid="uid://ciwnqk0uabreh" path="res://scripts/AnimPlayerFoundBaddie.cs" id="1_t4e10"]
+[ext_resource type="Script" uid="uid://ciwnqk0uabreh" path="res://scripts/sub_game_scene/AnimPlayerFoundBaddie.cs" id="1_t4e10"]
 
 [sub_resource type="Gradient" id="Gradient_t4e10"]
 offsets = PackedFloat32Array(1)

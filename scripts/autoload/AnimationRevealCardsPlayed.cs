@@ -81,9 +81,10 @@ public partial class AnimationRevealCardsPlayed : Node
     }
     public void MakePlayerReactToCard()
     {
-        Networking.Instance.CreatePopup(CurrentPeerId,PlayerInfo.PlayerDic[CurrentPeerId].CardPower);
         RpcId(CurrentPeerId,nameof(FctEmitSignalPlayerReact),PlayerInfo.PlayerDic[CurrentPeerId].CardIdDraw,PlayerInfo.PlayerDic[CurrentPeerId].Love);
+        Networking.Instance.CreatePopup(CurrentPeerId,PlayerInfo.PlayerDic[CurrentPeerId].CardPower);
     }
+    
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer,CallLocal = true,TransferMode =MultiplayerPeer.TransferModeEnum.Reliable)]
     public void FctEmitSignalPlayerReact(int CardIdDraw,int NewLove)
     {

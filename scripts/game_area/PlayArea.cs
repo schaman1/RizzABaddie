@@ -10,6 +10,7 @@ public partial class PlayArea : Control
 	[Export]Baddie baddie;
 	[Export]Camera2D camera;
 	[Export]public PathFollow2D PathFollowToLeave;
+	[Export]CardDeck Card;
 	List<Vector2> Vector2PositionsPlayers = new List<Vector2>();
 	public override void _Ready()
 	{
@@ -53,5 +54,10 @@ public partial class PlayArea : Control
 	{
 		camera.Enabled = false;
 		baddie.StartCollision();
+	}
+
+	public void AnimCardDraw(int CardPower,int CardId)
+	{
+		Card.StartAnim(CardPower,CardId);
 	}
 }

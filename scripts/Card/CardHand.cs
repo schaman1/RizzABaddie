@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Card : Control
+public partial class CardHand : Control
 {
 	// Called when the node enters the scene tree for the first time.
 	[Export]Label TextLabel;

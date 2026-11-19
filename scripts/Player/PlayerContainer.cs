@@ -2,15 +2,11 @@ using Godot;
 using System;
 using System.ComponentModel;
 using System.ComponentModel.Design;
-
 public partial class PlayerContainer : Godot.MarginContainer
 {
 	// Called when the node enters the scene tree for the first time.
 	[Export]Label LabelName;
 	[Export]Label LabelLove;
-	//[Export]Label LabelPower;
-	//[Export]public Color ColorActive;
-	//[Export]public Color ColorPassive;
 	[Export]public Color DisconnectedColor;
 	[Export]ColorRect HasPlayedColorRect;
 

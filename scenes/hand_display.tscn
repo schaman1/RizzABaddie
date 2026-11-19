@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgngbupmoydaj"]
 
-[ext_resource type="Script" uid="uid://dcf0tphgipvxm" path="res://scripts/HandDisplay.cs" id="1_h86fp"]
+[ext_resource type="Script" uid="uid://dcf0tphgipvxm" path="res://scripts/Card/HandDisplay.cs" id="1_h86fp"]
 [ext_resource type="PackedScene" uid="uid://d2yxt2i8n1nqc" path="res://scenes/card.tscn" id="2_ml2gv"]
 
 [node name="Cards" type="HBoxContainer" unique_id=780428763]

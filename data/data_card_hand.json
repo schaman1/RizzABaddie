@@ -1,0 +1,4 @@
+[
+	{"Id":0,"Title":"Show if the bomb is in the 2 next cards","NbrOfTarget":2,"RevealBomb":true},
+	{"Id":1,"Title":"Show if the bomb is in the 3 next cards","NbrOfTarget":3,"RevealBomb":true}
+]

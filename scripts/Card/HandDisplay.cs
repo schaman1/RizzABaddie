@@ -9,11 +9,9 @@ public partial class HandDisplay : HBoxContainer
 	// Called when the node enters the scene tree for the first time.
 	[Export] PackedScene CardScene;
 
-	String FilePath = "data/data_card_text.json";
-
 	Dictionary<int,String> TextCards = new Dictionary<int, String>();
 
-	List<Card> CardsInHand = new List<Card>();
+	List<CardHand> CardsInHand = new List<CardHand>();
 
 	enum State {Normal,Block};
 	State CurrentState = State.Normal;
@@ -26,7 +24,6 @@ public partial class HandDisplay : HBoxContainer
 		InitPosition = Position;
 	}
 	public void Init(){
-		InitDataCard();
 		int i = Multiplayer.GetUniqueId();
 		Player play = Networking.Instance.PlayersInfo.PlayerDic[i];
 
@@ -50,7 +47,7 @@ public partial class HandDisplay : HBoxContainer
 		int i = 0;
 		while (i < CardsInHand.Count)
 		{
-			Card card = CardsInHand[i];
+			CardHand card = CardsInHand[i];
 			CardsInHand.RemoveAt(i);
 			//RemoveChild(card);
 			card.Destroy();
@@ -58,30 +55,11 @@ public partial class HandDisplay : HBoxContainer
 		}
 	}
 
-	private void InitDataCard()
-	{
-		var dataFile = FileAccess.Open(FilePath, FileAccess.ModeFlags.Read);
-		Json json = new Json();
-		var parse_res = json.Parse(dataFile.GetAsText());
-		if(parse_res != Error.Ok)
-		{
-			GD.PushError("Can't parse data file");
-		}
-		else
-		{
-			Godot.Collections.Array json_data = (Godot.Collections.Array)json.Data;
-			foreach(Godot.Collections.Dictionary InfoCard in json_data){
-				//CardInfo NewCard = new CardInfo((int)TextCard["Id"],(int)TextCard["Power"],(String)TextCard["Title"]);
-				TextCards[(int)InfoCard["Id"]] = (String)InfoCard["Text"];
-			}
-		}
-	}
-
 	public void AddCard(int id)
 	{
-		Card NewCard = (Card)CardScene.Instantiate();
+		CardHand NewCard = (CardHand)CardScene.Instantiate();
 		AddChild(NewCard);
-		NewCard.Init(id,TextCards[id],CardsInHand.Count);
+		NewCard.Init(id,JsonCardInfo.Instance.HandCards[id].Title,CardsInHand.Count);
 		NewCard.OnHover += CardHover;
 		NewCard.OnStopHover += CardStopHover;
 		NewCard.OnClick += PlayCard;
@@ -97,7 +75,7 @@ public partial class HandDisplay : HBoxContainer
 		}
 		if (i < CardsInHand.Count)
 		{
-			Card card = CardsInHand[i];
+			CardHand card = CardsInHand[i];
 			CardsInHand.RemoveAt(i);
 			//RemoveChild(card);
 			card.Destroy();
@@ -171,14 +149,14 @@ public partial class HandDisplay : HBoxContainer
 		
 	}
 
-	private Vector2 GetPositionWhenNotHover(int Direction,Card card){
+	private Vector2 GetPositionWhenNotHover(int Direction,CardHand card){
 
 		Vector2 NewPosition = card.Position;
 		NewPosition.X += 50*Direction;
 
 		return NewPosition;
 	}
-	private Vector2 GetPositionWhenHover(int Direction,Card card){
+	private Vector2 GetPositionWhenHover(int Direction,CardHand card){
 
 		Vector2 NewPosition = card.Position;
 		NewPosition.Y += 50*Direction;

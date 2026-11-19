@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://honuf4m727sh"]
 
 [ext_resource type="FontFile" uid="uid://drp4uw0wwusgj" path="res://font/Fat Kat.ttf" id="1_cp6s8"]
-[ext_resource type="Script" uid="uid://cnhcqtelve8if" path="res://scripts/ColorRectEndGame.cs" id="1_n2ek1"]
+[ext_resource type="Script" uid="uid://cnhcqtelve8if" path="res://scripts/sub_game_scene/ColorRectEndGame.cs" id="1_n2ek1"]
 [ext_resource type="PackedScene" uid="uid://dk35qakk7ydjc" path="res://scenes/host_scene.tscn" id="2_2mvqi"]
 [ext_resource type="PackedScene" uid="uid://111spanvvjbq" path="res://scenes/client_scene.tscn" id="3_o7xvr"]
 [ext_resource type="PackedScene" uid="uid://wtr0g2tutq1y" path="res://scenes/main.tscn" id="4_yvdqy"]

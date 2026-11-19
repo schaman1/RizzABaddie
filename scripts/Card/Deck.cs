@@ -9,8 +9,8 @@ using System.Linq;
 public partial class Deck : Node
 {
 	// Called when the node enters the scene tree for the first time.
-	public List<CardInfo> Cards =  new List<CardInfo>();
-	public List<CardInfo> RemainingCards =  new List<CardInfo>();
+	public List<DeckCardInfo> RemainingCards =  new List<DeckCardInfo>();
+	public List<DeckCardInfo> DeckCards =  new List<DeckCardInfo>();
 
 	private RandomNumberGenerator Rdm = new RandomNumberGenerator();
 
@@ -23,51 +23,32 @@ public partial class Deck : Node
 	{
 	}
 
-	public void InitDeck() //Not beautifull but i did it myself suuh !!!
-	{	
-		String FilePath = "data/data_card_start.json";
-		var dataFile = FileAccess.Open(FilePath, FileAccess.ModeFlags.Read);
-		Json json = new Json();
-		var parse_res = json.Parse(dataFile.GetAsText());
-		if(parse_res != Error.Ok)
+	public void InitDeck()
+	{
+		DeckCards.Clear();
+		foreach(int Id in JsonCardInfo.Instance.InitIdCardDeck)
 		{
-			GD.PushError("Can't parse data file");
-		}
-		else
-		{
-			Godot.Collections.Array json_data = (Godot.Collections.Array)json.Data;
-			foreach(Godot.Collections.Dictionary TextCard in json_data){
-				CardInfo NewCard = new CardInfo((int)TextCard["Id"],(int)TextCard["Power"],(String)TextCard["Title"]);
-				Cards.Add(NewCard);
-			}
+			DeckCards.Add(JsonCardInfo.Instance.DeckCards[Id].Copy());
 		}
 	}
 
 	public float GetProbaBomb()
 	{
 		//GD.Print("Probqa : ",(RemainingCards.Count-1)*100/Cards.Count);
-		return 100 - (RemainingCards.Count-1)*100/Cards.Count;//% out of 100
+		return 100 - (RemainingCards.Count-1)*100/GetNbrOfCardsTot();//% out of 100
 	}
 
 	public int GetNbrOfCardsTot()
 	{
-		return Cards.Count;
+		return DeckCards.Count;
 	}
-
-	/*public void InitDeck2()
-	{
-		string fileName = "res://data/data_card_start.json";
-		using var file  = FileAccess.Open(fileName,FileAccess.ModeFlags.Read);
-		string jsonString = file.GetAsText();
-		Cards = JsonSerializer.Deserialize<List<CardInfo>>(jsonString);
-	}*/ //Not by me but i redo it by myself suuuh ! 
 
 	public void StartManche(int idxBomb)
 	{
-		RemainingCards = new List<CardInfo>(Cards.Count);//Copy the list
-		foreach(CardInfo card in Cards)
+		RemainingCards = new List<DeckCardInfo>(DeckCards.Count);//Copy the list
+		foreach(DeckCardInfo card in DeckCards)
 		{
-			CardInfo newCard = new CardInfo(card.Id,card.Power,card.Title);
+			DeckCardInfo newCard = card.Copy(); //To Change
 			RemainingCards.Add(newCard);
 		}
 		RandomizeDeck();
@@ -78,9 +59,9 @@ public partial class Deck : Node
 	{
 		for(int i = 0; i < RemainingCards.Count; i++)
 		{
-			if (RemainingCards[i].Title == "Bomb")
+			if (RemainingCards[i].IsBomb())
 			{
-				CardInfo Tmp = RemainingCards[i];
+				DeckCardInfo Tmp = RemainingCards[i];
 				RemainingCards[i] = RemainingCards[idxBomb];
 				RemainingCards[idxBomb] = Tmp;
 			}
@@ -92,16 +73,16 @@ public partial class Deck : Node
 		for(int i = 0;i<RemainingCards.Count;i++)
 		{
 			int newPos = Rdm.RandiRange(0,RemainingCards.Count-1);
-			CardInfo TmpCard = RemainingCards[i];
+			DeckCardInfo TmpCard = RemainingCards[i];
 			RemainingCards[i] = RemainingCards[newPos];
 			RemainingCards[newPos] = TmpCard;
 		}
 	}
 
-	public CardInfo DrawCard()
+	public DeckCardInfo DrawCard()
 	{
 		int pos = 0; //0 as not random as we already randomize the deck
-		CardInfo card = RemainingCards[pos];
+		DeckCardInfo card = RemainingCards[pos];
 		RemainingCards.RemoveAt(pos);
 
 		return card;
@@ -109,7 +90,6 @@ public partial class Deck : Node
 
 	public void Restart()
 	{
-		Cards.Clear();
 		InitDeck();
 	}
 

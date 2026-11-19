@@ -1,0 +1,7 @@
+[
+	{"Id":0,"Power":-5,"Title":"Too greedy","Target":false},
+	{"Id":1,"Power":1,"Title":"","Target":false},
+	{"Id":2,"Power":2,"Title":"","Target":false},
+	{"Id":3,"Power":2,"Title":"","Target":false},
+	{"Id":4,"Power":3,"Title":"Give a friend +1 love","Target":true}
+]

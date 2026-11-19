@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://24jyhsalqf61"]
 
 [ext_resource type="Texture2D" uid="uid://rve8x5845yt5" path="res://assets/Decors/grass.png" id="1_au4v6"]
-[ext_resource type="Script" uid="uid://gvr3ln34sm4g" path="res://scripts/SpawnArea.cs" id="1_uwyti"]
+[ext_resource type="Script" uid="uid://gvr3ln34sm4g" path="res://scripts/game_area/SpawnArea.cs" id="1_uwyti"]
 
 [node name="SpawnArea" type="Control" unique_id=69254472]
 layout_mode = 3

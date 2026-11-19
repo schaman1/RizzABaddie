@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://deqeickwri2jw"]
 
 [ext_resource type="Texture2D" uid="uid://dby5jlqsg5eq0" path="res://assets/Decors/carrelage.png" id="1_gtu41"]
-[ext_resource type="Script" uid="uid://tbh7litemcpu" path="res://scripts/PlayArea.cs" id="1_yjffj"]
+[ext_resource type="Script" uid="uid://tbh7litemcpu" path="res://scripts/game_area/PlayArea.cs" id="1_yjffj"]
 [ext_resource type="Texture2D" uid="uid://bipwd7p1xn2d" path="res://assets/Decors/canap.png" id="2_i1jbm"]
 [ext_resource type="Texture2D" uid="uid://byvxruitghyc6" path="res://assets/Decors/Banc.png" id="3_b00k2"]
 [ext_resource type="Texture2D" uid="uid://cvnlpjec66fe" path="res://assets/Decors/Tabouret.png" id="4_yjffj"]

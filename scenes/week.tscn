@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://do368oih3yt64"]
 
-[ext_resource type="Script" uid="uid://b4ebscei40psx" path="res://scripts/Week.cs" id="1_35v4v"]
+[ext_resource type="Script" uid="uid://b4ebscei40psx" path="res://scripts/element_control/Week.cs" id="1_35v4v"]
 [ext_resource type="FontFile" uid="uid://dxj12avck06ci" path="res://font/BILLO___.TTF" id="1_ba17h"]
 
 [node name="Week" type="VBoxContainer" unique_id=883889003]
 custom_minimum_size = Vector2(150, 0)
-anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 160.0
 grow_vertical = 2

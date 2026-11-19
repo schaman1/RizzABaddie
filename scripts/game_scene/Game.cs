@@ -44,8 +44,6 @@ public partial class Game : Node2D
 	private PlayerCharacter MyPlayer;
 	private PlayerContainer CurrentActivePlayerContainer = null;
 	public PlayersInfoClass players_dico;
-	int idx_player_display = 0;
-	int LastPlayerIdxAdded = 0;
 	int IdxOfManche = -1; //-1 car start manche = set to 0;
 	int NbrOfPlayerSpawned = 0;
 
@@ -55,10 +53,8 @@ public partial class Game : Node2D
 	enum Actions {Nothing = -1,Draw=0,Quit=1}; //0 = Draw / 1 = Quit
 	Actions ActionChoose = Actions.Nothing;
 	private long MyId;
-
 	public override async void _Ready()
 	{
-		//ShowActionPlayerContainer.Visible = false;
 		LayerLoading.Show();
 
 		ButtonQuit.Connect("pressed",Callable.From(QuitPressed));
@@ -79,6 +75,7 @@ public partial class Game : Node2D
 		Networking.Instance.Connect(nameof(Networking.Instance.OnCardPlay),Callable.From<int,Godot.Collections.Array<int>>(PlayCard));
 		Networking.Instance.Connect(nameof(Networking.Instance.StartCardGame),Callable.From<int,long,int>(StartCardGame));
 		Networking.Instance.Connect(nameof(Networking.Instance.AddPopupValue),Callable.From<long,int>(AddPopupAddValueToPlayer));
+		Networking.Instance.Connect(nameof(Networking.Instance.AddCardDraw),Callable.From<long,int,int>(AddCardDraw));
 
 		AnimationRevealCardsPlayed.Instance.Connect(nameof(AnimationRevealCardsPlayed.Instance.MovePlayerToCenter),Callable.From(MoveYourPlayerToShowCardDraw));
 		AnimationRevealCardsPlayed.Instance.Connect(nameof(AnimationRevealCardsPlayed.Instance.MakePlayerReact),Callable.From<int,int>(MoveYourPlayerAferCardShow));
@@ -120,11 +117,7 @@ public partial class Game : Node2D
 
 		//Reset values / Set
 		players_dico = Networking.Instance.PlayersInfo;
-		//TimerShowActions.Start();
 		CurrentState = State.RevealEndManche;
-		//ShowActionPlayerContainer.Visible = true;
-		//idx_player_display = 0;
-		//ShowActionPlayer();	
 	}
 	private void QuitPressed()
 	{
@@ -250,43 +243,6 @@ public partial class Game : Node2D
 		PlayersCharacter[MyId].MoveAfterCardShow(CardPlayArea,CardId);
 		PlayersCharacter[MyId].UpdateLove(NewLove);
 	}
-
-	// private void ShowActionPlayer()
-	// {
-	// 	// For each player update its power
-	// 	if(idx_player_display>= players.Keys.ToList().Count)//
-	// 	{
-	// 		TimerShowActions.Stop();
-	// 		LabelDeck.Text = "Deck";
-	// 		CurrentActivePlayerContainer.Passive();
-	// 		if(CurrentState == State.RevealEndManche)
-	// 		{
-	// 			Hand.StartManche();
-	// 			Networking.Instance.RpcId(1,nameof(Networking.Instance.FinishDisplayAll),MyId);
-	// 		}
-	// 		else
-	// 		{
-	// 			EndRound();
-	// 		}
-	// 		return;
-	// 	}
-	// 	else
-	// 	{
-	// 		long id = players_dico.PlayerDic.Keys.ToList()[idx_player_display];
-
-	// 		ChangeCurrentActivePlayerContainer(players[id]);
-
-	// 		ActivateCard(players_dico.PlayerDic[id]); //Deals damage to all other player
-		
-	// 		idx_player_display++;
-	// 	}
-	// }
-
-	// public void ActivateCard(Player PlayerInfo)
-	// {
-	// 	//PlayersCharacter[PlayerInfo.Id].PlayCard(PlayerInfo);
-	// }
-
 	private void EndRound()
 	{
 		if(ActionChoose == Actions.Quit)
@@ -396,7 +352,6 @@ public partial class Game : Node2D
 
 	public void AddPopupAddValueToPlayer(long PeerId,int Value)
 	{
-		//Issue Why ??
 		AddValue Add = (AddValue)AddValuePackedScene.Instantiate();
 		PlayersCharacter[PeerId].Container.AddChild(Add);
 		Add.Init(Value);
@@ -413,6 +368,10 @@ public partial class Game : Node2D
 		Hand.ShowHand();
 		CardGameMarginContainer.Show();
 		ProbaDieProgressBar.Show();
+	}
 
+	private void AddCardDraw(long PeerId,int CardPower,int CardId)
+	{
+		CardPlayArea.AnimCardDraw(CardPower,CardId);
 	}
 }

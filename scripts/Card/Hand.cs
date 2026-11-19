@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using System.Text.Json;
 using System.Collections.Generic;
 using System.Runtime.Intrinsics.Arm;
 using System.Linq;
@@ -21,9 +20,7 @@ public partial class Hand : Node
     {
         IdCards.Clear();
         IdCardsRemaining.Clear();
-        //IdCards.Add(0);
         IdCards.Add(1);
-        //GD.Print("Nbr of cards : ",IdCards.Count);
     }
 
     public void StartManche(long PlayerId)
@@ -32,44 +29,9 @@ public partial class Hand : Node
         foreach(int id in IdCards)
         {
             IdCardsRemaining.Add(id);
-            // if (PlayerId==1) //If player is Host
-            // {
-            // }
             AddCardServ(id,PlayerId);
         }
     }
-/*
-    public void ExpandIdCardsRemaining(Godot.Collections.Array<int> RemainingCards)
-    {
-        GD.Print("Serveur : ",RemainingCards," Client : ",IdCardsRemaining);
-        for(int i = 0;i<IdCardsRemaining.Count;i++)
-        {
-            if (!RemainingCards.Contains(IdCardsRemaining[i]))
-            {
-                int Id = IdCardsRemaining[i];
-                IdCardsRemaining.Remove(IdCardsRemaining[i]);
-                EmitSignal(SignalName.CardRemoved,Id);
-            }
-        }
-        foreach(int i in RemainingCards)
-        {
-            if (!IdCardsRemaining.Contains(i))
-            {
-                IdCardsRemaining.Add(i);
-                EmitSignal(SignalName.CardAdded,i);
-            }
-        }
-    }
-
-    public Godot.Collections.Array<int> CompressIdCardsRemaining(){
-        Godot.Collections.Array<int> res = new Godot.Collections.Array<int>();
-        foreach(int i in IdCardsRemaining)
-        {
-           res.Add(i); 
-        }
-        GD.Print("Send : ",res,"serv : ",Networking.Instance.Multiplayer.GetUniqueId());
-        return res;
-    }*/
 
     public void RemoveCard(int CardId,long MyId)
     {
@@ -103,9 +65,9 @@ public partial class Hand : Node
             resultat.Add(IdCard);
             IdCardsRemaining.Remove(IdCard);
             Networking.Instance.RpcId(PeerId,nameof(Networking.Instance.RemoveCard),IdCard);
-            if (IdCard == 0)
+            if (JsonCardInfo.Instance.HandCards[IdCard].RevealBomb)
             {
-                if (deck.IsBombIn(3))
+                if (deck.IsBombIn(JsonCardInfo.Instance.HandCards[IdCard].NbrOfTarget))
                 {
                     resultat.Add(1);
                 }
@@ -116,7 +78,7 @@ public partial class Hand : Node
             }
             if (IdCard == 1)
             {
-                if (deck.IsBombIn(2))
+                if (deck.IsBombIn(JsonCardInfo.Instance.HandCards[IdCard].NbrOfTarget))
                 {
                     resultat.Add(1);
                 }
