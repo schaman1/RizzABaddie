@@ -1,21 +1,47 @@
 [gd_scene format=3 uid="uid://bhmit0whrel2i"]
 
-[ext_resource type="Texture2D" uid="uid://b6ulxauclhwsi" path="res://assets/Sans titre.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b3a6xqpvlil2f" path="res://scripts/Player/PlayerCharacter.cs" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cvse4o4mouokn" path="res://assets/Player/RunningFront.png" id="3_fjrip"]
 [ext_resource type="PackedScene" uid="uid://xpusi3xq7t4o" path="res://scenes/card_deck.tscn" id="3_tuyoq"]
 [ext_resource type="Script" uid="uid://crdgvtyyqnx6p" path="res://scripts/Player/PlayerContainer.cs" id="5_smehm"]
-[ext_resource type="Texture2D" uid="uid://cyycukauekea5" path="res://assets/TextAnimPlayerFoundBaddie.png" id="6_ur7pv"]
-[ext_resource type="Texture2D" uid="uid://da5qduphnj2hw" path="res://assets/LosangeGreen.png" id="7_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://cyycukauekea5" path="res://assets/UI/TextAnimPlayerFoundBaddie.png" id="6_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://da5qduphnj2hw" path="res://assets/UI/LosangeGreen.png" id="7_y4r1p"]
 [ext_resource type="Shader" uid="uid://drvx5yx8snt2b" path="res://shader/round.gdshader" id="8_d2wvv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tii7q"]
-radius = 8.0
+radius = 12.0
+height = 36.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("3_fjrip")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("3_fjrip")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("3_fjrip")
+region = Rect2(0, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("3_fjrip")
+region = Rect2(1024, 1024, 1024, 1024)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tii7q"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
 }],
 "loop": 1,
 "name": &"default",
@@ -33,17 +59,20 @@ properties/1/replication_mode = 1
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r7lr4"]
 shader = ExtResource("8_d2wvv")
 
-[node name="Player" type="CharacterBody2D" unique_id=472399375 node_paths=PackedStringArray("camera", "Container")]
+[node name="Player" type="CharacterBody2D" unique_id=472399375 node_paths=PackedStringArray("camera", "Container", "AnimSprite")]
 script = ExtResource("1_g2els")
 camera = NodePath("Camera2D")
 Container = NodePath("PlayerContainer")
 CardDeckPackedScene = ExtResource("3_tuyoq")
+AnimSprite = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=867325193]
 shape = SubResource("CapsuleShape2D_tii7q")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=980573433]
+scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_tii7q")
+frame_progress = 0.3412311
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=11002052]
 position_smoothing_enabled = true
@@ -56,9 +85,9 @@ custom_minimum_size = Vector2(60, 0)
 custom_maximum_size = Vector2(100, 26)
 propagate_maximum_size = false
 offset_left = -31.0
-offset_top = -42.0
+offset_top = -53.0
 offset_right = 29.0
-offset_bottom = -16.0
+offset_bottom = -27.0
 script = ExtResource("5_smehm")
 LabelName = NodePath("VBoxContainer/Name")
 LabelLove = NodePath("VBoxContainer/HBoxContainer/Love")

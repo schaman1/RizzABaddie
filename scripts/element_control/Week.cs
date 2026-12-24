@@ -2,17 +2,19 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class Week : VBoxContainer
+public partial class Week : Control
 {
 	// Called when the node enters the scene tree for the first time.
 	[Export] Color ColorHidden;
 	[Export] Color ColorVisible;
+	[Export] VBoxContainer Container;
+	[Export] NinePatchRect HighlightDayTexture;
 	List<Label> DaysOfWeek = new List<Label>();
 	int IdxDay = -1;
 	public override void _Ready()
 	{
 		//Add all days to the list
-		foreach(Node child in GetChildren())
+		foreach(Node child in Container.GetChildren())
 		{
 			if(child is Label Day)
 			{
@@ -34,12 +36,21 @@ public partial class Week : VBoxContainer
 		{
 			if (i == IdxDay)
 			{
-				DaysOfWeek[i].Set("theme_override_colors/font_color",ColorVisible);
+				Tween tween = CreateTween();
+				Vector2 NewPosition = DaysOfWeek[i].GlobalPosition;
+				Label C = DaysOfWeek[i];
+				NewPosition.X -= HighlightDayTexture.Size.X/2*HighlightDayTexture.Scale.X;
+				tween.TweenProperty(HighlightDayTexture,"global_position",NewPosition,1);
+				tween.TweenCallback(Callable.From(() => SetNewColorDay(C,ColorVisible)));
 			}
 			else
 			{
 				DaysOfWeek[i].Set("theme_override_colors/font_color",ColorHidden);
 			}
 		}
+	}
+	public void SetNewColorDay(Label Day,Color NewColor)
+	{
+		Day.Set("theme_override_colors/font_color",NewColor);
 	}
 }

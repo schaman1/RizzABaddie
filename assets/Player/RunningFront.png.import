@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cidyn7jgcucyt"
-path="res://.godot/imported/LosangeBlue.png-ab3bed7f5d4a005b323ff6cd1169b87d.ctex"
+uid="uid://cvse4o4mouokn"
+path="res://.godot/imported/RunningFront.png-ead8e3b514c1ed051fd5d2d43bcb57c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/LosangeBlue.png"
-dest_files=["res://.godot/imported/LosangeBlue.png-ab3bed7f5d4a005b323ff6cd1169b87d.ctex"]
+source_file="res://assets/Player/RunningFront.png"
+dest_files=["res://.godot/imported/RunningFront.png-ead8e3b514c1ed051fd5d2d43bcb57c6.ctex"]
 
 [params]
 

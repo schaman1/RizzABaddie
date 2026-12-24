@@ -6,6 +6,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export]Camera2D camera;
 	[Export]public PlayerContainer Container;
 	[Export]PackedScene CardDeckPackedScene;
+	[Export]AnimatedSprite2D AnimSprite;
 
 	public enum State {LookingForBaddie,InCardGame}
 	public State CurrentState = State.LookingForBaddie;
@@ -21,6 +22,11 @@ public partial class PlayerCharacter : CharacterBody2D
 		{
 			camera.Enabled = false;//disable the camera
 		}
+	}
+
+	public override void _Ready()
+	{
+		AnimSprite.Play("default");
 	}
 
 	public override void _PhysicsProcess(double delta)
