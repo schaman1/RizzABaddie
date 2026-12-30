@@ -9,6 +9,7 @@ public partial class Hand : Node
 {
     [Signal] public delegate void CardAddedEventHandler(int id);
     [Signal] public delegate void CardRemovedEventHandler(int id);
+    [Signal] public delegate void RemoveAllCardsSignalEventHandler(int id);
     List<int> IdCards = new List<int>();
     public Godot.Collections.Array<int> IdCardsRemaining = new Godot.Collections.Array<int>();
 
@@ -25,7 +26,10 @@ public partial class Hand : Node
 
     public void StartManche(long PlayerId)
     {
-        IdCardsRemaining.Clear();
+        //You have a "deck" = IdCards and each manche you redraw everything
+            
+        Networking.Instance.RpcId(PlayerId,nameof(Networking.Instance.RemoveAllCards));
+        
         foreach(int id in IdCards)
         {
             IdCardsRemaining.Add(id);
@@ -40,6 +44,11 @@ public partial class Hand : Node
             IdCardsRemaining.Remove(CardId);
         }
         EmitSignal(SignalName.CardRemoved,CardId);
+    }
+
+    public void RemoveAllCards()
+    {
+        EmitSignal(SignalName.RemoveAllCardsSignal);
     }
 
     public void AddCard(int CardId, long MyId)
@@ -57,14 +66,14 @@ public partial class Hand : Node
         Networking.Instance.RpcId(PeerId,nameof(Networking.Instance.AddCard),CardId);
     }
 
-    public Godot.Collections.Array<int> PlayCard(int IdCard,Deck deck,long PeerId)
+    public Godot.Collections.Array<int> PlayCard(int IdCard,int UniqueId,Deck deck,long PeerId)
     {
         Godot.Collections.Array<int> resultat = new Godot.Collections.Array<int>();
         if (IdCardsRemaining.Contains(IdCard))
         {
             resultat.Add(IdCard);
             IdCardsRemaining.Remove(IdCard);
-            Networking.Instance.RpcId(PeerId,nameof(Networking.Instance.RemoveCard),IdCard);
+            Networking.Instance.RpcId(PeerId,nameof(Networking.Instance.RemoveCard),UniqueId);
             if (JsonCardInfo.Instance.HandCards[IdCard].RevealBomb)
             {
                 if (deck.IsBombIn(JsonCardInfo.Instance.HandCards[IdCard].NbrOfTarget))

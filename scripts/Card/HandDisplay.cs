@@ -17,6 +17,7 @@ public partial class HandDisplay : HBoxContainer
 	State CurrentState = State.Normal;
 
 	int IdxCardHover = -1;
+	int UniqueIdCard = 0;
 	Vector2 InitPosition;
 
 	public override void _Ready()
@@ -29,6 +30,7 @@ public partial class HandDisplay : HBoxContainer
 
 		play.MyHand.Connect(nameof(play.MyHand.CardAdded),Callable.From<int>(AddCard));
 		play.MyHand.Connect(nameof(play.MyHand.CardRemoved),Callable.From<int>(RemoveCard));
+		play.MyHand.Connect(nameof(play.MyHand.RemoveAllCardsSignal),Callable.From(RemoveAllCards));
 	}
 
 	// public void DisposeEvent()
@@ -63,13 +65,19 @@ public partial class HandDisplay : HBoxContainer
 		NewCard.OnHover += CardHover;
 		NewCard.OnStopHover += CardStopHover;
 		NewCard.OnClick += PlayCard;
+		NewCard.UniqueId = UniqueIdCard;
+		UniqueIdCard ++;
+		if (UniqueIdCard >= 1024)
+		{
+			UniqueIdCard = 0;
+		}
 		CardsInHand.Add(NewCard);
 	}
 
-	public void RemoveCard(int id)
+	public void RemoveCard(int UniqueId)
 	{
 		int i = 0;
-		while(i<CardsInHand.Count && CardsInHand[i].Id!=id)
+		while(i<CardsInHand.Count && CardsInHand[i].UniqueId!=UniqueId)
 		{
 			i++;
 		}
@@ -88,6 +96,15 @@ public partial class HandDisplay : HBoxContainer
 		{
 			IdxCardHover = -1; //Remove holding card if it is the one we are destroying
 		}
+	}
+
+	private void RemoveAllCards()
+	{
+		foreach(CardHand card in CardsInHand)
+		{
+			card.Destroy();
+		}
+		CardsInHand.Clear();
 	}
 
 	private void InitCardsFromNetwork()
@@ -178,7 +195,7 @@ public partial class HandDisplay : HBoxContainer
 
 	private void PlayCard(int Idx)
 	{
-		Networking.Instance.RpcId(1,nameof(Networking.Instance.PlayCard),CardsInHand[Idx].Id,Multiplayer.GetUniqueId());
+		Networking.Instance.RpcId(1,nameof(Networking.Instance.PlayCard),CardsInHand[Idx].Id,CardsInHand[Idx].UniqueId,Multiplayer.GetUniqueId());
 	}
 
 	public void HideHand()

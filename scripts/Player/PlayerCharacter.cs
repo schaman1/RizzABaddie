@@ -81,7 +81,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	}
 	public void MoveAfterCardShow(PlayArea CardPlayArea,int CardId)
 	{
-		if (CardId == 0) //Means bomb
+		if (CardId == 0 || CardId == -1) //Means bomb = 0 - -1 = No card draw = quit
 		{
 			Tween NewTween = CreateTween();
 			NewTween.TweenMethod(Callable.From<float>(t => SetNewPosWhenLeave(t,CardPlayArea)),0.0f,1.0f,2);

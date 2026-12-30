@@ -104,7 +104,7 @@ public partial class Game : Node2D
 		Animation.Play("Reset");
 		ActionChoose = Actions.Nothing;
 		
-		GD.Print("Start Manche");
+		GD.Print("Start Manche player : ",Multiplayer.GetUniqueId());
 		UpdatePlayers(IdxSPawn);
 		WeekBoxContainer.NewManche(IdxOfManche); //COntains the idx of the day  / current manche
 		Networking.Instance.RpcId(1,nameof(Networking.Instance.GetDiePourcentage),MyId);
@@ -277,7 +277,7 @@ public partial class Game : Node2D
 		CardPlayArea.StopCardGame();
 		foreach(Player player in players_dico.PlayerDic.Values)
 		{
-			if ((int)player.CurrentState != -1) // 1 = 
+			if ((int)player.CurrentState != -1) // -1 = deconnected
 			{
 				PlayersCharacter[player.Id].Reset();
 			}

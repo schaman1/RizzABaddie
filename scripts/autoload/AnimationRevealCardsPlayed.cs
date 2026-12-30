@@ -45,13 +45,26 @@ public partial class AnimationRevealCardsPlayed : Node
 
     public void MoveTargetPlayerToCenter()
     {
-        TimerBeforeShowCard.Start();
+        if (IdxPlayerShow < PlayerInfo.PlayerDic.Count)
+        {
+            CurrentPeerId = PlayerInfo.PlayerDic.Keys.ToList()[IdxPlayerShow];
+            while(IdxPlayerShow < PlayerInfo.PlayerDic.Count && !PlayerInfo.PlayerDic[CurrentPeerId].HasToShowMyAction)
+            {
+                IdxPlayerShow++;
+                if(IdxPlayerShow < PlayerInfo.PlayerDic.Count)
+                {
+                    CurrentPeerId = PlayerInfo.PlayerDic.Keys.ToList()[IdxPlayerShow];
+                }
+            }
+
+        }
 
         if (IdxPlayerShow >= PlayerInfo.PlayerDic.Count)
         {
             TimerBetweenPlayers.Stop();
             if (!IsEndManche)
             {
+				Networking.Instance.PlayersInfo.EndRound(); //Just to reset values
                 Rpc(nameof(EmitEndRound));
             }
             else
@@ -62,7 +75,7 @@ public partial class AnimationRevealCardsPlayed : Node
 
         else
         {
-            CurrentPeerId = PlayerInfo.PlayerDic.Keys.ToList()[IdxPlayerShow];
+            TimerBeforeShowCard.Start();
             RpcId(CurrentPeerId,nameof(FctEmitSignalMovePlayerToCenter));
             IdxPlayerShow ++; //So no more reliable
         }
@@ -81,8 +94,12 @@ public partial class AnimationRevealCardsPlayed : Node
     }
     public void MakePlayerReactToCard()
     {
+        PlayerInfo.PlayerDic[CurrentPeerId].AddCardToLove();
         RpcId(CurrentPeerId,nameof(FctEmitSignalPlayerReact),PlayerInfo.PlayerDic[CurrentPeerId].CardIdDraw,PlayerInfo.PlayerDic[CurrentPeerId].Love);
-        Networking.Instance.CreatePopup(CurrentPeerId,PlayerInfo.PlayerDic[CurrentPeerId].CardPower);
+        if(PlayerInfo.PlayerDic[CurrentPeerId].CardIdDraw != -1)
+        {
+            Networking.Instance.CreatePopup(CurrentPeerId,PlayerInfo.PlayerDic[CurrentPeerId].CardPower);
+        }
     }
     
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer,CallLocal = true,TransferMode =MultiplayerPeer.TransferModeEnum.Reliable)]

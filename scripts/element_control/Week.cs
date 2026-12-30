@@ -10,7 +10,7 @@ public partial class Week : Control
 	[Export] VBoxContainer Container;
 	[Export] NinePatchRect HighlightDayTexture;
 	List<Label> DaysOfWeek = new List<Label>();
-	int IdxDay = -1;
+	int IdxDay = 0;
 	public override void _Ready()
 	{
 		//Add all days to the list
@@ -21,8 +21,13 @@ public partial class Week : Control
 				DaysOfWeek.Add(Day);
 			}
 		}
-		NewManche(-1);
 	}
+
+    public override void _EnterTree()
+    {
+		//NewManche(0);
+    }
+
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

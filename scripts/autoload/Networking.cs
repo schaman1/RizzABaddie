@@ -381,8 +381,7 @@ public partial class Networking : Node
 			else
 			{
 				GD.Print("Round Finish");
-				PlayersInfo.EndRound();
-				Rpc(nameof(EmitRoundFinish));
+				Rpc(nameof(EmitRoundFinish)); //Say to all player : now are going to reveal the cards !
 				AnimationRevealCardsPlayed.Instance.ShowCardPlayedByPlayers(PlayersInfo,false);
 			}
 		}
@@ -454,9 +453,9 @@ public partial class Networking : Node
 		EmitSignal(SignalName.ProbaToSet,proba);
 	}
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer,CallLocal = true,TransferMode =MultiplayerPeer.TransferModeEnum.Reliable)]
-	public void PlayCard(int IdCard,long PeerId)
+	public void PlayCard(int IdCard,int UniqueId,long PeerId)
 	{
-		Godot.Collections.Array<int> res = PlayersInfo.PlayerDic[PeerId].MyHand.PlayCard(IdCard,PlayersInfo.PlayerDic[PeerId].MyDeck,PeerId);
+		Godot.Collections.Array<int> res = PlayersInfo.PlayerDic[PeerId].MyHand.PlayCard(IdCard,UniqueId,PlayersInfo.PlayerDic[PeerId].MyDeck,PeerId);
 		if (res != null) //Means if the card exist
 		{
 			RpcId(PeerId,nameof(ActiveCard),res);
@@ -466,6 +465,12 @@ public partial class Networking : Node
 	public void RemoveCard(int CardId)
 	{
 		PlayersInfo.PlayerDic[Multiplayer.GetUniqueId()].MyHand.RemoveCard(CardId,Multiplayer.GetUniqueId());
+	}
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer,CallLocal = true,TransferMode =MultiplayerPeer.TransferModeEnum.Reliable)]
+	public void RemoveAllCards()
+	{
+		PlayersInfo.PlayerDic[Multiplayer.GetUniqueId()].MyHand.RemoveAllCards();
+		
 	}
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer,CallLocal = true,TransferMode =MultiplayerPeer.TransferModeEnum.Reliable)]
 	public void AddCard(int CardId)

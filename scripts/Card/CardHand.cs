@@ -10,6 +10,7 @@ public partial class CardHand : Control
 	[Signal]public delegate void OnClickEventHandler(int Idx);
 	public int IdxList;
 	public int Id;
+	public int UniqueId = 0;
 	enum State {Normal,Played,Hover,Destroy};
 	State CurrentState = State.Normal;
 	public override void _Ready()

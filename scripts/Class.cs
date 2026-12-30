@@ -121,7 +121,7 @@ public partial class PlayersInfoClass : Node
     public bool IsEndManche()
     {   
         foreach(Player player in PlayerDic.Values){
-            if(player.Action!= (int)Actions.Quit) //Quit or draw bomb
+            if(player.Action != (int)Actions.Quit) //Quit or draw bomb
             {
                 return false;
             }
@@ -189,8 +189,6 @@ public partial class PlayersInfoClass : Node
         foreach(Player player in PlayerDic.Values)
         {
             player.ResetAction();
-
-            player.Love += player.CardPower; //
         }
     }
 
@@ -232,7 +230,6 @@ public partial class PlayersInfoClass : Node
         // }
         SetNotInManche(1);
         //Have change things. Now, the players itself put this on when they reconnect/ press restart 
-        
     }
 
     public void SetPlayerFInishDisplay(long PeerId) //End manche, wait for all player to display all to start next
@@ -284,6 +281,7 @@ public partial class Player: Node
     public int CardPower = 0;
     public bool ReceivedAction = false;
     public State CurrentState = State.WaitForStartManche;
+    public bool HasToShowMyAction = true;
     public Deck MyDeck = new Deck();
     public Hand MyHand = new Hand();
 
@@ -324,11 +322,16 @@ public partial class Player: Node
             //Action = (int)Actions.Nothing; // Don't reset as players use this to display the right thing ! 
             ReceivedAction = false; //Means need info from player
         }
+        else
+        {
+            HasToShowMyAction = false; //No bcs has quit
+        }
     }
     public void StartManche(int IdxBomb)
     {
         MyDeck.StartManche(IdxBomb);
         MyHand.StartManche(Id);
+        HasToShowMyAction = true;
         if (CurrentState != State.HasBeenDisconnected)
         {
             Action = (int)Actions.Nothing; //Reset
@@ -368,4 +371,10 @@ public partial class Player: Node
     {
         return CurrentState==State.HasBeenDisconnected;
     }
+
+    public void AddCardToLove()
+    {
+        Love += CardPower;
+    }
+
 }
