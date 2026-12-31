@@ -377,4 +377,9 @@ public partial class Player: Node
         Love += CardPower;
     }
 
+    public bool HasDrawACard()
+    {
+        return CardIdDraw!=-1;
+    }
+
 }

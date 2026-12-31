@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xpusi3xq7t4o"]
 
 [ext_resource type="Script" uid="uid://tgsavcjoewag" path="res://scripts/Card/CardDeck.cs" id="1_eu546"]
+[ext_resource type="Shader" uid="uid://drvx5yx8snt2b" path="res://shader/round.gdshader" id="2_4tgep"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_eu546"]
 properties/0/path = NodePath(".:scale")
@@ -16,29 +17,90 @@ length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath("Node2D/ControlBack:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(12.125655, 0.30778593),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/ControlFront:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.99999994, 1.5),
+"transitions": PackedFloat32Array(1.2500008, 1.8660648, 0.17677672, 10.511208, 1),
 "update": 0,
-"values": [Vector2(0.2, 0.2), Vector2(1, 1)]
+"values": [Vector2(0.5, 0.5), Vector2(1, 1), Vector2(0, 2), Vector2(2, 2), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-100, -17.5), Vector2(-25, -37.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_4tgep"]
 resource_name = "Exit"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath("Node2D:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_eu546"]
@@ -46,14 +108,62 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath("Node2D/ControlBack:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/ControlFront:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-25, -37.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4tgep"]
@@ -63,23 +173,38 @@ _data = {
 &"RESET": SubResource("Animation_eu546")
 }
 
-[node name="CardDeck" type="Control" unique_id=1352515125 node_paths=PackedStringArray("anim", "color", "CardPowerLabel")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eu546"]
+shader = ExtResource("2_4tgep")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ggaxb"]
+shader = ExtResource("2_4tgep")
+
+[node name="CardDeck" type="Node2D" unique_id=1125276836 node_paths=PackedStringArray("anim", "CardPowerLabel", "CardTextLabel", "Front", "Back", "SubInstance")]
+z_index = 1
+script = ExtResource("1_eu546")
+anim = NodePath("Node2D/AnimationPlayer")
+CardPowerLabel = NodePath("Node2D/ControlFront/LabelValue")
+CardTextLabel = NodePath("Node2D/ControlFront/MarginContainer/Label")
+Front = NodePath("Node2D/ControlFront")
+Back = NodePath("Node2D/ControlBack")
+SubInstance = NodePath("Node2D")
+
+[node name="Node2D" type="Control" parent="." unique_id=1286057556]
 custom_minimum_size = Vector2(50, 75)
 custom_maximum_size = Vector2(50, 75)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -526.0
-offset_bottom = -249.0
+offset_left = -25.0
+offset_top = -37.5
+offset_right = 25.0
+offset_bottom = 37.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_eu546")
-anim = NodePath("AnimationPlayer")
-color = NodePath("ColorRect")
-CardPowerLabel = NodePath("MarginContainer/MarginContainer2/Label")
+pivot_offset = Vector2(25, 37)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=771551761]
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=771551761]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,7 +213,23 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1071853563]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Node2D" unique_id=887093107]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_eu546")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=666755632]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_4tgep")
+
+[node name="ControlFront" type="Control" parent="Node2D" unique_id=425385174]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Node2D/ControlFront" unique_id=1071853563]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,29 +241,21 @@ theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 3
 theme_override_constants/margin_bottom = 3
 
-[node name="ColorRect3" type="ColorRect" parent="MarginContainer" unique_id=692231381]
+[node name="ColorRect3" type="ColorRect" parent="Node2D/ControlFront/MarginContainer" unique_id=692231381]
 layout_mode = 2
-size_flags_vertical = 3
-color = Color(0.49708384, 0.54669994, 0.25904208, 1)
+color = Color(0.2509804, 0.2509804, 0.2509804, 1)
 
-[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer" unique_id=396920348]
-layout_mode = 2
-size_flags_horizontal = 10
-size_flags_vertical = 8
-theme_override_constants/margin_left = 2
-theme_override_constants/margin_top = 2
-
-[node name="Label" type="Label" parent="MarginContainer/MarginContainer2" unique_id=1150096169]
+[node name="Label" type="Label" parent="Node2D/ControlFront/MarginContainer" unique_id=1150096169]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
-size_flags_vertical = 1
+size_flags_vertical = 8
 size_flags_stretch_ratio = 0.0
-theme_override_font_sizes/font_size = 8
-text = "CardPower"
-horizontal_alignment = 2
-vertical_alignment = 2
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="ColorRect2" type="ColorRect" parent="MarginContainer/MarginContainer2/Label" unique_id=847330669]
+[node name="ColorRect2" type="ColorRect" parent="Node2D/ControlFront/MarginContainer/Label" unique_id=847330669]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -133,10 +266,89 @@ grow_vertical = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 size_flags_stretch_ratio = 0.2
-color = Color(0.2520276, 0.25202766, 0.25202763, 1)
+color = Color(0, 0, 0, 1)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=887093107]
-replication_config = SubResource("SceneReplicationConfig_eu546")
+[node name="LabelValue" type="Label" parent="Node2D/ControlFront" unique_id=67717504]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_bottom = 12.0
+grow_horizontal = 0
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=666755632]
-libraries/ = SubResource("AnimationLibrary_4tgep")
+[node name="ColorRect2" type="ColorRect" parent="Node2D/ControlFront/LabelValue" unique_id=1177474721]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_eu546")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.2
+color = Color(0.9166399, 0.91663986, 0.9166398, 1)
+
+[node name="ControlBack" type="Control" parent="Node2D" unique_id=10783970]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Node2D/ControlBack" unique_id=449230724]
+layout_mode = 1
+offset_right = 25.0
+offset_bottom = 30.0
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/ControlBack/MarginContainer" unique_id=415182283]
+layout_mode = 2
+color = Color(0.19434929, 0.19434926, 0.19434926, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Node2D/ControlBack/MarginContainer" unique_id=721106952]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D/ControlBack/MarginContainer/MarginContainer" unique_id=469551824]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="ColorRect2" type="ColorRect" parent="Node2D/ControlBack/MarginContainer/MarginContainer/VBoxContainer" unique_id=1435809393]
+material = SubResource("ShaderMaterial_ggaxb")
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+color = Color(0.40641972, 0.40641972, 0.40641972, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Node2D/ControlBack/MarginContainer/MarginContainer/VBoxContainer" unique_id=1260254346]
+material = SubResource("ShaderMaterial_ggaxb")
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+color = Color(0.40784314, 0.40784314, 0.40784314, 1)

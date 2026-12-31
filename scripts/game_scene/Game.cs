@@ -75,7 +75,7 @@ public partial class Game : Node2D
 		Networking.Instance.Connect(nameof(Networking.Instance.OnCardPlay),Callable.From<int,Godot.Collections.Array<int>>(PlayCard));
 		Networking.Instance.Connect(nameof(Networking.Instance.StartCardGame),Callable.From<int,long,int>(StartCardGame));
 		Networking.Instance.Connect(nameof(Networking.Instance.AddPopupValue),Callable.From<long,int>(AddPopupAddValueToPlayer));
-		Networking.Instance.Connect(nameof(Networking.Instance.AddCardDraw),Callable.From<long,int,int>(AddCardDraw));
+		Networking.Instance.Connect(nameof(Networking.Instance.ShowCardDraw),Callable.From<int,int>(ShowCardDraw));
 
 		AnimationRevealCardsPlayed.Instance.Connect(nameof(AnimationRevealCardsPlayed.Instance.MovePlayerToCenter),Callable.From(MoveYourPlayerToShowCardDraw));
 		AnimationRevealCardsPlayed.Instance.Connect(nameof(AnimationRevealCardsPlayed.Instance.MakePlayerReact),Callable.From<int,int>(MoveYourPlayerAferCardShow));
@@ -370,7 +370,7 @@ public partial class Game : Node2D
 		ProbaDieProgressBar.Show();
 	}
 
-	private void AddCardDraw(long PeerId,int CardPower,int CardId)
+	private void ShowCardDraw(int CardPower,int CardId)
 	{
 		CardPlayArea.AnimCardDraw(CardPower,CardId);
 	}

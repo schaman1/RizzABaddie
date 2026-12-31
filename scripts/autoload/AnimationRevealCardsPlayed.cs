@@ -21,13 +21,13 @@ public partial class AnimationRevealCardsPlayed : Node
 
     public override void _Ready()
     {
-        TimerBetweenPlayers = new Timer {OneShot = false,WaitTime = 5};
+        TimerBetweenPlayers = new Timer {OneShot = false,WaitTime = 3.5};
         TimerBetweenPlayers.Timeout += MoveTargetPlayerToCenter;
         AddChild(TimerBetweenPlayers);
-        TimerBeforeShowCard = new Timer {OneShot = true,WaitTime = 2};
+        TimerBeforeShowCard = new Timer {OneShot = true,WaitTime = 1};
         TimerBeforeShowCard.Timeout += ShowCard;
         AddChild(TimerBeforeShowCard);
-        TimerBeforePlayerReactToCard = new Timer {OneShot = true,WaitTime = 1};
+        TimerBeforePlayerReactToCard = new Timer {OneShot = true,WaitTime = 1.5};
         TimerBeforePlayerReactToCard.Timeout += MakePlayerReactToCard;
         AddChild(TimerBeforePlayerReactToCard);
 
@@ -89,8 +89,16 @@ public partial class AnimationRevealCardsPlayed : Node
 
     public void ShowCard()
     {
-        TimerBeforePlayerReactToCard.Start();
-        //...
+        if (PlayerInfo.PlayerDic[CurrentPeerId].HasDrawACard())
+        {   
+            TimerBeforePlayerReactToCard.Start();
+            Networking.Instance.SendAllPeerAnimCardDraw(PlayerInfo.PlayerDic[CurrentPeerId].CardPower,PlayerInfo.PlayerDic[CurrentPeerId].CardIdDraw);
+        }
+        else
+        {
+            MakePlayerReactToCard(); //Direct react to card as no card to show
+            //To change after to make the player wave and say "i leave"
+        }
     }
     public void MakePlayerReactToCard()
     {

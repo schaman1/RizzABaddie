@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://byvxruitghyc6" path="res://assets/Decors/Banc.png" id="3_b00k2"]
 [ext_resource type="Texture2D" uid="uid://cvnlpjec66fe" path="res://assets/Decors/Tabouret.png" id="4_yjffj"]
 [ext_resource type="PackedScene" uid="uid://jmjyxj78dtk1" path="res://scenes/baddie.tscn" id="6_l5rg5"]
+[ext_resource type="PackedScene" uid="uid://xpusi3xq7t4o" path="res://scenes/card_deck.tscn" id="7_550mu"]
 
 [sub_resource type="Curve2D" id="Curve2D_l5rg5"]
 _data = {
@@ -13,7 +14,7 @@ _data = {
 }
 point_count = 3
 
-[node name="PlayArea" type="Control" unique_id=85647742 node_paths=PackedStringArray("CameraPosition", "BaddiePosition", "baddie", "camera", "PathFollowToLeave")]
+[node name="PlayArea" type="Control" unique_id=85647742 node_paths=PackedStringArray("CameraPosition", "BaddiePosition", "baddie", "camera", "PathFollowToLeave", "Card")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,6 +27,7 @@ BaddiePosition = NodePath("BaddieMarker")
 baddie = NodePath("Baddie")
 camera = NodePath("Camera2D")
 PathFollowToLeave = NodePath("Path2D/PathFollow2D")
+Card = NodePath("CardDeck")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1664756039]
 
@@ -52,7 +54,7 @@ position = Vector2(-3, 101)
 texture = ExtResource("3_b00k2")
 
 [node name="Tabouret" type="Sprite2D" parent="." unique_id=509490180]
-position = Vector2(92, 1)
+position = Vector2(118, 0)
 texture = ExtResource("4_yjffj")
 
 [node name="1" type="Marker2D" parent="." unique_id=240927525]
@@ -71,13 +73,16 @@ position = Vector2(-27, -92)
 position = Vector2(-96, 40)
 
 [node name="BaddieMarker" type="Marker2D" parent="." unique_id=1041574812]
-position = Vector2(92, -6)
+position = Vector2(121, 0)
 
 [node name="CameraPosition" type="Marker2D" parent="." unique_id=393069061]
 
 [node name="Baddie" parent="." unique_id=2126234741 instance=ExtResource("6_l5rg5")]
-position = Vector2(92, 0)
+position = Vector2(121, 0)
 gravity_scale = 0.0
+
+[node name="CardDeck" parent="." unique_id=1352515125 instance=ExtResource("7_550mu")]
+position = Vector2(65, 0)
 
 [node name="Path2D" type="Path2D" parent="." unique_id=103565741]
 curve = SubResource("Curve2D_l5rg5")

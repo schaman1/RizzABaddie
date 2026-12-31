@@ -39,9 +39,9 @@ public partial class AnimPlayerFoundBaddie : Control
 		
 		Tween newTween = CreateTween();
 		path.Loop = false;
-		newTween.TweenProperty(path,"progress_ratio",0.45,1).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.Out);
-		newTween.TweenProperty(path,"progress_ratio",0.55,1).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.InOut);
-		newTween.TweenProperty(path,"progress_ratio",1,0.3).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.Out);
+		newTween.TweenProperty(path,"progress_ratio",0.45,2).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.Out);
+		//newTween.TweenProperty(path,"progress_ratio",0.55,1).SetTrans(Tween.TransitionType.Linear);
+		newTween.TweenProperty(path,"progress_ratio",1,0.5).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.In);
 		newTween.TweenCallback(Callable.From(Reset));
 		// tweenShowHide.SetTrans(Tween.TransitionType.Expo);
 		// tweenShowHide.SetEase(Tween.EaseType.Out);
